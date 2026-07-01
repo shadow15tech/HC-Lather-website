@@ -1,14 +1,27 @@
-/*=========================================
-            MOBILE MENU
-=========================================*/
+const menuToggle=document.querySelector(".menu-toggle");
+const navMenu=document.querySelector(".nav-menu");
 
-const menuToggle = document.querySelector(".menu-toggle");
-const navMenu = document.querySelector(".nav-menu");
-
-menuToggle.addEventListener("click", () => {
+menuToggle.onclick=()=>{
 
     menuToggle.classList.toggle("active");
+
     navMenu.classList.toggle("active");
+
+    document.body.classList.toggle("menu-open");
+
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+
+    link.onclick=()=>{
+
+        menuToggle.classList.remove("active");
+
+        navMenu.classList.remove("active");
+
+        document.body.classList.remove("menu-open");
+
+    }
 
 });
 
